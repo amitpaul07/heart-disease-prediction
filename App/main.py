@@ -85,3 +85,13 @@ def predict_heart_disease(data: HeartDiseaseInput):
     return HeartDiseasePrediction(
         heart_disease=bool(prediction)
     )
+
+# Root endpoint
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to Heart Disease Prediction API",
+        "status": "running",
+        "documentation": "/docs",
+        "health_check": "/health"
+    }
